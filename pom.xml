@@ -14,7 +14,7 @@
     </parent>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>26</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
     </properties>
 
