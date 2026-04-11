@@ -21,6 +21,8 @@ public class PaymentDto {
     private PaymentStatus paymentStatus;
     private OffsetDateTime paymentDate;
     private String remarks;
+    private OffsetDateTime createdAt;
+    private OffsetDateTime updatedAt;
 
     public Long getId() {
         return id;
@@ -76,5 +78,21 @@ public class PaymentDto {
 
     public void setRemarks(String remarks) {
         this.remarks = remarks;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(OffsetDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

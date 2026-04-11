@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -41,6 +42,13 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
+    public PaymentDto findByPaymentReference(String paymentReference) {
+        return paymentRepository.findByPaymentReference(paymentReference)
+                .map(this::toDto)
+                .orElseThrow(() -> new IllegalArgumentException("Payment not found for reference " + paymentReference));
+    }
+
+    @Override
     public List<PaymentDto> findByClaimNumber(String claimNumber) {
         return paymentRepository.findByClaimNumber(claimNumber).stream()
                 .map(this::toDto)
@@ -52,6 +60,15 @@ public class PaymentServiceImpl implements PaymentService {
         return paymentRepository.findAll().stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public PaymentDto updatePaymentStatus(Long id, PaymentStatus status) {
+        PaymentEntity entity = paymentRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Payment not found for id " + id));
+        entity.setPaymentStatus(status);
+        PaymentEntity saved = paymentRepository.save(entity);
+        return toDto(saved);
     }
 
     private PaymentEntity toEntity(PaymentDto dto) {
@@ -72,6 +89,8 @@ public class PaymentServiceImpl implements PaymentService {
         dto.setPaymentStatus(entity.getPaymentStatus());
         dto.setPaymentDate(entity.getPaymentDate());
         dto.setRemarks(entity.getRemarks());
+        dto.setCreatedAt(entity.getCreatedAt());
+        dto.setUpdatedAt(entity.getUpdatedAt());
         return dto;
     }
 

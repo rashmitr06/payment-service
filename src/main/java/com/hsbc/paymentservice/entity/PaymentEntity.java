@@ -31,11 +31,24 @@ public class PaymentEntity {
     @Column(length = 1000)
     private String remarks;
 
+    @Column(nullable = false, updatable = false)
+    private OffsetDateTime createdAt;
+
+    @Column(nullable = false)
+    private OffsetDateTime updatedAt;
+
     @PrePersist
     protected void prePersist() {
         if (paymentDate == null) {
             paymentDate = OffsetDateTime.now();
         }
+        createdAt = OffsetDateTime.now();
+        updatedAt = OffsetDateTime.now();
+    }
+
+    @PreUpdate
+    protected void preUpdate() {
+        updatedAt = OffsetDateTime.now();
     }
 
     // Getters and setters
@@ -93,5 +106,21 @@ public class PaymentEntity {
 
     public void setRemarks(String remarks) {
         this.remarks = remarks;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(OffsetDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

@@ -5,5 +5,7 @@ CREATE TABLE IF NOT EXISTS payments (
   amount NUMERIC(19,2) NOT NULL,
   payment_status VARCHAR(32) NOT NULL,
   payment_date TIMESTAMP WITH TIME ZONE NOT NULL,
-  remarks TEXT
+  remarks TEXT,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL
 );
