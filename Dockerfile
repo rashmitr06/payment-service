@@ -7,5 +7,5 @@ RUN mvn -B package -DskipTests
 FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY --from=builder /app/target/payment-service-0.0.1-SNAPSHOT.jar ./payment-service.jar
-EXPOSE 8083
+EXPOSE 18083
 ENTRYPOINT ["java", "-jar", "payment-service.jar"]
