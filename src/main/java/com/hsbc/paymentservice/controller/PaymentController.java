@@ -54,7 +54,7 @@ public class PaymentController {
 
     @PatchMapping("/{id}/status")
     @Operation(summary = "Update payment status")
-    public ResponseEntity<PaymentDto> updatePaymentStatus(@PathVariable Long id, @RequestBody PaymentStatusUpdateRequest request) {
+    public ResponseEntity<PaymentDto> updatePaymentStatus(@PathVariable Long id, @RequestBody @Valid PaymentStatusUpdateRequest request) {
         return ResponseEntity.ok(paymentService.updatePaymentStatus(id, request.getStatus()));
     }
 }

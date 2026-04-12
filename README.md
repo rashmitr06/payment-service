@@ -16,7 +16,7 @@ The Payment Service processes insurance claim payments for approved claims and p
 
 ## Technology Stack
 
-- **Java**: 26
+- **Java**: 21
 - **Spring Boot**: 3.3.3
 - **Database**: PostgreSQL (Neon cloud or local)
 - **ORM**: Spring Data JPA with Hibernate
@@ -27,7 +27,7 @@ The Payment Service processes insurance claim payments for approved claims and p
 
 ## Prerequisites
 
-- Java 26
+- Java 21
 - Maven 3.9+
 - PostgreSQL (local or Neon cloud)
 
@@ -286,7 +286,7 @@ GET /actuator/prometheus
 ### GitHub Actions
 
 - **Triggers**: Push/PR to `main` and `develop` branches
-- **Java Version**: 26 (Eclipse Temurin)
+- **Java Version**: 21 (Eclipse Temurin)
 - **Tests**: Unit and integration tests
 - **Build**: Maven package
 
